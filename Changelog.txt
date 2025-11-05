@@ -1,4 +1,9 @@
-﻿## [2.1.0.9] - 2025-09-18
+﻿## [2.2.0.10] - 2025-11-05
+### Added
+- Option to exclude files/folders whose names start with .
+- Option to exclude scan directories whose names end with ^
+
+## [2.1.0.9] - 2025-09-18
 ### Added
 - Create target path if not exists
 - Exception list while copy/move files
