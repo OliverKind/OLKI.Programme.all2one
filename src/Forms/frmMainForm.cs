@@ -81,6 +81,8 @@ namespace OLKI.Programme.all2one.src.Forms
             this._bgwWorker.RunWorkerCompleted += new RunWorkerCompletedEventHandler(this.bgwWorker_RunWorkerCompleted);
 
             this.chkCopyMoveFiles.Checked = Settings.Default.CopyMoveFiles;
+            this.chkCopyMoveSkipCirDir.Checked = Settings.Default.CopyMoveSkipCirDirs;
+            this.chkCopyMoveSkipDotItem.Checked = Settings.Default.CopyMoveSkipDotItem;
             this.chkCreateIndex.Checked = Settings.Default.CreateIndex;
             this.chkCopyMoveKeepStucture.Checked = Settings.Default.CopyMoveKeepStructure;
             this.txtCreateIndex.Enabled = Settings.Default.CreateIndex;
@@ -210,6 +212,7 @@ namespace OLKI.Programme.all2one.src.Forms
         private void chkCopyMoveFiles_CheckedChanged(object sender, EventArgs e)
         {
             this.chkCopyMoveKeepStucture.Enabled = this.chkCopyMoveFiles.Checked;
+            this.grbAdditionalOptions.Enabled = this.chkCopyMoveFiles.Checked || this.chkCreateIndex.Checked;
             this.rabCopyFiles.Enabled = this.chkCopyMoveFiles.Checked;
             this.rabMoveFiles.Enabled = this.chkCopyMoveFiles.Checked;
 
@@ -224,9 +227,24 @@ namespace OLKI.Programme.all2one.src.Forms
             Settings.Default.Save();
         }
 
+        private void chkCopyMoveSkipCirDir_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this._systemChanged) return;
+            Settings.Default.CopyMoveSkipCirDirs = this.chkCopyMoveSkipCirDir.Checked;
+            Settings.Default.Save();
+        }
+
+        private void chkCopyMoveSkipDotItem_CheckedChanged(object sender, EventArgs e)
+        {
+            if (this._systemChanged) return;
+            Settings.Default.CopyMoveSkipDotItem = this.chkCopyMoveSkipDotItem.Checked;
+            Settings.Default.Save();
+        }
+
         private void chkCreateIndex_CheckedChanged(object sender, EventArgs e)
         {
             if (this._systemChanged) return;
+            this.grbAdditionalOptions.Enabled = this.chkCopyMoveFiles.Checked || this.chkCreateIndex.Checked;
             this.txtCreateIndex.Enabled = this.chkCreateIndex.Checked;
 
             Settings.Default.CreateIndex = this.chkCreateIndex.Checked;

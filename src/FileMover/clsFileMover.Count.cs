@@ -54,7 +54,10 @@ namespace OLKI.Programme.all2one.src.FileMover
             if (worker.CancellationPending) { e.Cancel = true; return; }
 
             //Get Files
-            this.FileTotalCount += directory.GetFiles().Count();
+            foreach (FileInfo File in directory.GetFiles())
+            {
+                if (this.UseItem(File.Name)) this.FileTotalCount += 1;
+            }
             worker.ReportProgress((int)ProcessStep.Count_Busy);
 
             //Get sub directorys
@@ -62,7 +65,8 @@ namespace OLKI.Programme.all2one.src.FileMover
             {
                 if (worker.CancellationPending) { e.Cancel = true; return; }
                 _locker.WaitOne();
-                this.CountRecursive(Directory, worker, e);
+
+                if (this.GoRecursive(Directory.Name) && this.UseItem(Directory.Name)) this.CountRecursive(Directory, worker, e);
             }
         }
     }

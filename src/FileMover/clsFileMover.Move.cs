@@ -98,8 +98,8 @@ namespace OLKI.Programme.all2one.src.FileMover
                 if (worker.CancellationPending) { e.Cancel = true; return; }
                 _locker.WaitOne();
 
-                if (Settings.Default.CreateIndex) this.WriteIndex("\t" + File.Name, true);
-                if (Settings.Default.CopyMoveFiles) this.MoveFile(File, worker, e);
+                if (this.UseItem(File.Name) && Settings.Default.CreateIndex) this.WriteIndex("\t" + File.Name, true);
+                if (this.UseItem(File.Name) && Settings.Default.CopyMoveFiles) this.MoveFile(File, worker, e);
                 worker.ReportProgress((int)ProcessStep.Move_Busy);
             }
 
@@ -109,7 +109,7 @@ namespace OLKI.Programme.all2one.src.FileMover
                 if (worker.CancellationPending) { e.Cancel = true; return; }
                 _locker.WaitOne();
 
-                this.MoveRecursive(Directory, worker, e);
+                if (this.GoRecursive(Directory.Name) && this.UseItem(Directory.Name)) this.MoveRecursive(Directory, worker, e);
             }
         }
 

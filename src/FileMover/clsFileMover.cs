@@ -23,6 +23,7 @@
  * 
  * */
 
+using OLKI.Programme.all2one.Properties;
 using OLKI.Programme.all2one.src.Forms;
 using System;
 using System.Threading;
@@ -46,6 +47,16 @@ namespace OLKI.Programme.all2one.src.FileMover
         /// Represents the character used to replace backslashes if keeping directory structure.
         /// </summary>
         private const char REPLACE_FOR_BACKSLASH = '@';
+
+        /// <summary>
+        /// Represents a constant string used to indicate that an item should be skipped recursively.
+        /// </summary>
+        private const string SKIP_ITEM_RERCURSIVE = "^";
+
+        /// <summary>
+        /// Represents the string used to denote a single dot, typically used to skip or ignore certain items in processing.
+        /// </summary>
+        private const string SKIP_ITEM_USE = ".";
         #endregion
 
         #region Events
@@ -161,6 +172,28 @@ namespace OLKI.Programme.all2one.src.FileMover
 
             //No update requested
             return false;
+        }
+
+        /// <summary>
+        /// Check if the item should be searched recursive for files and directories
+        /// </summary>
+        /// <param name="itemName">Name of the Item (direcotry) to check</param>
+        /// <returns>True if the item Sould been searched recursive for files and directories</returns>
+        private bool GoRecursive(string itemName)
+        {
+            if (Settings.Default.CopyMoveSkipCirDirs && itemName.EndsWith(SKIP_ITEM_RERCURSIVE)) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// Check if the item should be used for cound and move/copy
+        /// </summary>
+        /// <param name="itemName">Name of the Item (direcotry/file) to check</param>
+        /// <returns>True if the item should be used for cound and move/copy</returns>
+        private bool UseItem(string itemName)
+        {
+            if (Settings.Default.CopyMoveSkipDotItem && itemName.StartsWith(SKIP_ITEM_USE)) return false;
+            return true;
         }
         #endregion
     }

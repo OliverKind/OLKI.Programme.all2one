@@ -191,5 +191,31 @@ namespace OLKI.Programme.all2one.Properties {
                 this["AppUpdate_CheckAtStartUp"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
+        public bool CopyMoveSkipDotItem {
+            get {
+                return ((bool)(this["CopyMoveSkipDotItem"]));
+            }
+            set {
+                this["CopyMoveSkipDotItem"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.SettingsManageabilityAttribute(global::System.Configuration.SettingsManageability.Roaming)]
+        public bool CopyMoveSkipCirDirs {
+            get {
+                return ((bool)(this["CopyMoveSkipCirDirs"]));
+            }
+            set {
+                this["CopyMoveSkipCirDirs"] = value;
+            }
+        }
     }
 }
