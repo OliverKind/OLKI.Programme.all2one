@@ -1,4 +1,9 @@
-﻿## [2.2.0.10] - 2025-11-05
+﻿# all2one - File mover
+## [2.3.0.11] - 2026-12-13
+### Added
+- Option to link source and target directory
+
+## [2.2.0.10] - 2025-11-05
 ### Added
 - Option to exclude files/folders whose names start with .
 - Option to exclude scan directories whose names end with ^
