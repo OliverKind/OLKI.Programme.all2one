@@ -45,7 +45,6 @@
             this.txtRemainTime = new System.Windows.Forms.TextBox();
             this.lblRemainTime = new System.Windows.Forms.Label();
             this.btnProcessPause = new System.Windows.Forms.Button();
-            this.epbProgress = new OLKI.Toolbox.Widgets.ExtProgressBar();
             this.chkCopyMoveFiles = new System.Windows.Forms.CheckBox();
             this.chkCreateIndex = new System.Windows.Forms.CheckBox();
             this.txtCreateIndex = new System.Windows.Forms.TextBox();
@@ -53,13 +52,16 @@
             this.rabMoveFiles = new System.Windows.Forms.RadioButton();
             this.chkCopyMoveKeepStucture = new System.Windows.Forms.CheckBox();
             this.grbExceptions = new System.Windows.Forms.GroupBox();
+            this.chkCopyMoveSkipDotItem = new System.Windows.Forms.CheckBox();
+            this.chkCopyMoveSkipCirDir = new System.Windows.Forms.CheckBox();
+            this.grbAdditionalOptions = new System.Windows.Forms.GroupBox();
+            this.btnLink = new System.Windows.Forms.Button();
+            this.btnUnLink = new System.Windows.Forms.Button();
             this.lsvExceptions = new OLKI.Toolbox.Widgets.SortListView();
             this.chLsvExceptionsSource = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.chLsvExceptionsTarget = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.chLsvExceptionsException = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.chkCopyMoveSkipDotItem = new System.Windows.Forms.CheckBox();
-            this.chkCopyMoveSkipCirDir = new System.Windows.Forms.CheckBox();
-            this.grbAdditionalOptions = new System.Windows.Forms.GroupBox();
+            this.epbProgress = new OLKI.Toolbox.Widgets.ExtProgressBar();
             this.grbHandleExistingFiles.SuspendLayout();
             this.grbExceptions.SuspendLayout();
             this.grbAdditionalOptions.SuspendLayout();
@@ -83,7 +85,7 @@
             this.txtDirectoryTarget.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.txtDirectoryTarget.Location = new System.Drawing.Point(82, 38);
             this.txtDirectoryTarget.Name = "txtDirectoryTarget";
-            this.txtDirectoryTarget.Size = new System.Drawing.Size(354, 20);
+            this.txtDirectoryTarget.Size = new System.Drawing.Size(312, 20);
             this.txtDirectoryTarget.TabIndex = 4;
             this.txtDirectoryTarget.TextChanged += new System.EventHandler(this.txtDirectoryTarget_TextChanged);
             // 
@@ -114,7 +116,7 @@
             this.grbHandleExistingFiles.Location = new System.Drawing.Point(12, 64);
             this.grbHandleExistingFiles.Name = "grbHandleExistingFiles";
             this.grbHandleExistingFiles.Size = new System.Drawing.Size(350, 100);
-            this.grbHandleExistingFiles.TabIndex = 6;
+            this.grbHandleExistingFiles.TabIndex = 8;
             this.grbHandleExistingFiles.TabStop = false;
             this.grbHandleExistingFiles.Text = "Verhalten bei vorhandenen Dateien";
             // 
@@ -167,7 +169,7 @@
             this.btnProcessCancel.Location = new System.Drawing.Point(368, 356);
             this.btnProcessCancel.Name = "btnProcessCancel";
             this.btnProcessCancel.Size = new System.Drawing.Size(204, 68);
-            this.btnProcessCancel.TabIndex = 18;
+            this.btnProcessCancel.TabIndex = 20;
             this.btnProcessCancel.Text = "Abbrechen";
             this.btnProcessCancel.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnProcessCancel.UseVisualStyleBackColor = true;
@@ -181,7 +183,7 @@
             this.btnProcessStart.Location = new System.Drawing.Point(12, 356);
             this.btnProcessStart.Name = "btnProcessStart";
             this.btnProcessStart.Size = new System.Drawing.Size(270, 68);
-            this.btnProcessStart.TabIndex = 16;
+            this.btnProcessStart.TabIndex = 18;
             this.btnProcessStart.Text = "Daten kopieren/verschieben";
             this.btnProcessStart.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnProcessStart.UseVisualStyleBackColor = true;
@@ -209,7 +211,7 @@
             this.btnDirectoryTarget.Location = new System.Drawing.Point(442, 36);
             this.btnDirectoryTarget.Name = "btnDirectoryTarget";
             this.btnDirectoryTarget.Size = new System.Drawing.Size(130, 23);
-            this.btnDirectoryTarget.TabIndex = 5;
+            this.btnDirectoryTarget.TabIndex = 7;
             this.btnDirectoryTarget.Text = "Durchsuchen";
             this.btnDirectoryTarget.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnDirectoryTarget.UseVisualStyleBackColor = true;
@@ -221,7 +223,7 @@
             this.txtRemainTime.Name = "txtRemainTime";
             this.txtRemainTime.ReadOnly = true;
             this.txtRemainTime.Size = new System.Drawing.Size(204, 20);
-            this.txtRemainTime.TabIndex = 8;
+            this.txtRemainTime.TabIndex = 10;
             // 
             // lblRemainTime
             // 
@@ -229,7 +231,7 @@
             this.lblRemainTime.Location = new System.Drawing.Point(368, 128);
             this.lblRemainTime.Name = "lblRemainTime";
             this.lblRemainTime.Size = new System.Drawing.Size(105, 13);
-            this.lblRemainTime.TabIndex = 7;
+            this.lblRemainTime.TabIndex = 9;
             this.lblRemainTime.Text = "Geschätzte Restzeit:";
             // 
             // btnProcessPause
@@ -240,25 +242,10 @@
             this.btnProcessPause.Location = new System.Drawing.Point(288, 356);
             this.btnProcessPause.Name = "btnProcessPause";
             this.btnProcessPause.Size = new System.Drawing.Size(74, 68);
-            this.btnProcessPause.TabIndex = 17;
+            this.btnProcessPause.TabIndex = 19;
             this.btnProcessPause.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnProcessPause.UseVisualStyleBackColor = true;
             this.btnProcessPause.Click += new System.EventHandler(this.btnProcessPause_Click);
-            // 
-            // epbProgress
-            // 
-            this.epbProgress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.epbProgress.AutoByteDimension = false;
-            this.epbProgress.ByteDimension = OLKI.Toolbox.DirectoryAndFile.FileSize.Dimension.NoDimension;
-            this.epbProgress.DecimalDigits = ((uint)(0u));
-            this.epbProgress.Location = new System.Drawing.Point(12, 430);
-            this.epbProgress.MinimumSize = new System.Drawing.Size(300, 23);
-            this.epbProgress.Name = "epbProgress";
-            this.epbProgress.ShowDescriptionText = false;
-            this.epbProgress.ShowDimensionComboBox = false;
-            this.epbProgress.Size = new System.Drawing.Size(560, 23);
-            this.epbProgress.TabIndex = 19;
             // 
             // chkCopyMoveFiles
             // 
@@ -266,7 +253,7 @@
             this.chkCopyMoveFiles.Location = new System.Drawing.Point(12, 170);
             this.chkCopyMoveFiles.Name = "chkCopyMoveFiles";
             this.chkCopyMoveFiles.Size = new System.Drawing.Size(256, 17);
-            this.chkCopyMoveFiles.TabIndex = 9;
+            this.chkCopyMoveFiles.TabIndex = 11;
             this.chkCopyMoveFiles.Text = "Dateien im Zielverzeichnis verschieben/kopieren";
             this.chkCopyMoveFiles.UseVisualStyleBackColor = true;
             this.chkCopyMoveFiles.CheckedChanged += new System.EventHandler(this.chkCopyMoveFiles_CheckedChanged);
@@ -277,7 +264,7 @@
             this.chkCreateIndex.Location = new System.Drawing.Point(12, 262);
             this.chkCreateIndex.Name = "chkCreateIndex";
             this.chkCreateIndex.Size = new System.Drawing.Size(259, 17);
-            this.chkCreateIndex.TabIndex = 13;
+            this.chkCreateIndex.TabIndex = 15;
             this.chkCreateIndex.Text = "Index Datei der Quelle im Zielverzeichnis erstellen";
             this.chkCreateIndex.UseVisualStyleBackColor = true;
             this.chkCreateIndex.CheckedChanged += new System.EventHandler(this.chkCreateIndex_CheckedChanged);
@@ -288,7 +275,7 @@
             this.txtCreateIndex.Location = new System.Drawing.Point(277, 259);
             this.txtCreateIndex.Name = "txtCreateIndex";
             this.txtCreateIndex.Size = new System.Drawing.Size(295, 20);
-            this.txtCreateIndex.TabIndex = 14;
+            this.txtCreateIndex.TabIndex = 16;
             this.txtCreateIndex.TextChanged += new System.EventHandler(this.txtCreateIndex_TextChanged);
             // 
             // rabCopyFiles
@@ -297,7 +284,7 @@
             this.rabCopyFiles.Location = new System.Drawing.Point(36, 216);
             this.rabCopyFiles.Name = "rabCopyFiles";
             this.rabCopyFiles.Size = new System.Drawing.Size(106, 17);
-            this.rabCopyFiles.TabIndex = 11;
+            this.rabCopyFiles.TabIndex = 13;
             this.rabCopyFiles.TabStop = true;
             this.rabCopyFiles.Text = "Dateien kopieren";
             this.rabCopyFiles.UseVisualStyleBackColor = true;
@@ -309,7 +296,7 @@
             this.rabMoveFiles.Location = new System.Drawing.Point(36, 239);
             this.rabMoveFiles.Name = "rabMoveFiles";
             this.rabMoveFiles.Size = new System.Drawing.Size(123, 17);
-            this.rabMoveFiles.TabIndex = 12;
+            this.rabMoveFiles.TabIndex = 14;
             this.rabMoveFiles.TabStop = true;
             this.rabMoveFiles.Text = "Dateien verschieben";
             this.rabMoveFiles.UseVisualStyleBackColor = true;
@@ -321,7 +308,7 @@
             this.chkCopyMoveKeepStucture.Location = new System.Drawing.Point(36, 193);
             this.chkCopyMoveKeepStucture.Name = "chkCopyMoveKeepStucture";
             this.chkCopyMoveKeepStucture.Size = new System.Drawing.Size(324, 17);
-            this.chkCopyMoveKeepStucture.TabIndex = 10;
+            this.chkCopyMoveKeepStucture.TabIndex = 12;
             this.chkCopyMoveKeepStucture.Text = "Ordnerstruktur im Dateinamen behlaten (\\ wird ersetzt druch @)";
             this.chkCopyMoveKeepStucture.UseVisualStyleBackColor = true;
             this.chkCopyMoveKeepStucture.CheckedChanged += new System.EventHandler(this.chkCopyMoveKeepStucture_CheckedChanged);
@@ -335,9 +322,69 @@
             this.grbExceptions.Location = new System.Drawing.Point(15, 459);
             this.grbExceptions.Name = "grbExceptions";
             this.grbExceptions.Size = new System.Drawing.Size(560, 260);
-            this.grbExceptions.TabIndex = 20;
+            this.grbExceptions.TabIndex = 22;
             this.grbExceptions.TabStop = false;
             this.grbExceptions.Text = "Fehlerliste";
+            // 
+            // chkCopyMoveSkipDotItem
+            // 
+            this.chkCopyMoveSkipDotItem.AutoSize = true;
+            this.chkCopyMoveSkipDotItem.Location = new System.Drawing.Point(6, 19);
+            this.chkCopyMoveSkipDotItem.Name = "chkCopyMoveSkipDotItem";
+            this.chkCopyMoveSkipDotItem.Size = new System.Drawing.Size(372, 17);
+            this.chkCopyMoveSkipDotItem.TabIndex = 0;
+            this.chkCopyMoveSkipDotItem.Text = "Dateien und Ordner deren Name mit einem Punkt (.) beginnt überspringen";
+            this.chkCopyMoveSkipDotItem.UseVisualStyleBackColor = true;
+            this.chkCopyMoveSkipDotItem.CheckedChanged += new System.EventHandler(this.chkCopyMoveSkipDotItem_CheckedChanged);
+            // 
+            // chkCopyMoveSkipCirDir
+            // 
+            this.chkCopyMoveSkipCirDir.AutoSize = true;
+            this.chkCopyMoveSkipCirDir.Location = new System.Drawing.Point(6, 42);
+            this.chkCopyMoveSkipCirDir.Name = "chkCopyMoveSkipCirDir";
+            this.chkCopyMoveSkipCirDir.Size = new System.Drawing.Size(417, 17);
+            this.chkCopyMoveSkipCirDir.TabIndex = 1;
+            this.chkCopyMoveSkipCirDir.Text = "Ordner deren Name mit einer Zirkumflex (^) endet nicht durchsuchen, aber aufliste" +
+    "n";
+            this.chkCopyMoveSkipCirDir.UseVisualStyleBackColor = true;
+            this.chkCopyMoveSkipCirDir.CheckedChanged += new System.EventHandler(this.chkCopyMoveSkipCirDir_CheckedChanged);
+            // 
+            // grbAdditionalOptions
+            // 
+            this.grbAdditionalOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.grbAdditionalOptions.Controls.Add(this.chkCopyMoveSkipDotItem);
+            this.grbAdditionalOptions.Controls.Add(this.chkCopyMoveSkipCirDir);
+            this.grbAdditionalOptions.Location = new System.Drawing.Point(12, 285);
+            this.grbAdditionalOptions.Name = "grbAdditionalOptions";
+            this.grbAdditionalOptions.Size = new System.Drawing.Size(560, 65);
+            this.grbAdditionalOptions.TabIndex = 17;
+            this.grbAdditionalOptions.TabStop = false;
+            this.grbAdditionalOptions.Text = "Erweiterte Optionen";
+            // 
+            // btnLink
+            // 
+            this.btnLink.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnLink.Image = global::OLKI.Programme.all2one.Properties.Resources.Link;
+            this.btnLink.Location = new System.Drawing.Point(400, 38);
+            this.btnLink.Name = "btnLink";
+            this.btnLink.Size = new System.Drawing.Size(35, 23);
+            this.btnLink.TabIndex = 5;
+            this.btnLink.UseVisualStyleBackColor = true;
+            this.btnLink.EnabledChanged += new System.EventHandler(this.btnLink_EnabledChanged);
+            this.btnLink.Click += new System.EventHandler(this.btnLink_Click);
+            // 
+            // btnUnLink
+            // 
+            this.btnUnLink.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnUnLink.Image = global::OLKI.Programme.all2one.Properties.Resources.UnLink;
+            this.btnUnLink.Location = new System.Drawing.Point(400, 67);
+            this.btnUnLink.Name = "btnUnLink";
+            this.btnUnLink.Size = new System.Drawing.Size(35, 23);
+            this.btnUnLink.TabIndex = 6;
+            this.btnUnLink.UseVisualStyleBackColor = true;
+            this.btnUnLink.EnabledChanged += new System.EventHandler(this.btnUnLink_EnabledChanged);
+            this.btnUnLink.Click += new System.EventHandler(this.btnUnLink_Click);
             // 
             // lsvExceptions
             // 
@@ -374,47 +421,28 @@
             this.chLsvExceptionsException.Text = "Fehler";
             this.chLsvExceptionsException.Width = 180;
             // 
-            // chkCopyMoveSkipDotItem
+            // epbProgress
             // 
-            this.chkCopyMoveSkipDotItem.AutoSize = true;
-            this.chkCopyMoveSkipDotItem.Location = new System.Drawing.Point(6, 19);
-            this.chkCopyMoveSkipDotItem.Name = "chkCopyMoveSkipDotItem";
-            this.chkCopyMoveSkipDotItem.Size = new System.Drawing.Size(372, 17);
-            this.chkCopyMoveSkipDotItem.TabIndex = 0;
-            this.chkCopyMoveSkipDotItem.Text = "Dateien und Ordner deren Name mit einem Punkt (.) beginnt überspringen";
-            this.chkCopyMoveSkipDotItem.UseVisualStyleBackColor = true;
-            this.chkCopyMoveSkipDotItem.CheckedChanged += new System.EventHandler(this.chkCopyMoveSkipDotItem_CheckedChanged);
-            // 
-            // chkCopyMoveSkipCirDir
-            // 
-            this.chkCopyMoveSkipCirDir.AutoSize = true;
-            this.chkCopyMoveSkipCirDir.Location = new System.Drawing.Point(6, 42);
-            this.chkCopyMoveSkipCirDir.Name = "chkCopyMoveSkipCirDir";
-            this.chkCopyMoveSkipCirDir.Size = new System.Drawing.Size(417, 17);
-            this.chkCopyMoveSkipCirDir.TabIndex = 1;
-            this.chkCopyMoveSkipCirDir.Text = "Ordner deren Name mit einer Zirkumflex (^) endet nicht durchsuchen, aber aufliste" +
-    "n";
-            this.chkCopyMoveSkipCirDir.UseVisualStyleBackColor = true;
-            this.chkCopyMoveSkipCirDir.CheckedChanged += new System.EventHandler(this.chkCopyMoveSkipCirDir_CheckedChanged);
-            // 
-            // grbAdditionalOptions
-            // 
-            this.grbAdditionalOptions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.epbProgress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.grbAdditionalOptions.Controls.Add(this.chkCopyMoveSkipDotItem);
-            this.grbAdditionalOptions.Controls.Add(this.chkCopyMoveSkipCirDir);
-            this.grbAdditionalOptions.Location = new System.Drawing.Point(12, 285);
-            this.grbAdditionalOptions.Name = "grbAdditionalOptions";
-            this.grbAdditionalOptions.Size = new System.Drawing.Size(560, 65);
-            this.grbAdditionalOptions.TabIndex = 15;
-            this.grbAdditionalOptions.TabStop = false;
-            this.grbAdditionalOptions.Text = "Erweiterte Optionen";
+            this.epbProgress.AutoByteDimension = false;
+            this.epbProgress.ByteDimension = OLKI.Toolbox.DirectoryAndFile.FileSize.Dimension.NoDimension;
+            this.epbProgress.DecimalDigits = ((uint)(0u));
+            this.epbProgress.Location = new System.Drawing.Point(12, 430);
+            this.epbProgress.MinimumSize = new System.Drawing.Size(300, 23);
+            this.epbProgress.Name = "epbProgress";
+            this.epbProgress.ShowDescriptionText = false;
+            this.epbProgress.ShowDimensionComboBox = false;
+            this.epbProgress.Size = new System.Drawing.Size(560, 23);
+            this.epbProgress.TabIndex = 21;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(584, 731);
+            this.Controls.Add(this.btnUnLink);
+            this.Controls.Add(this.btnLink);
             this.Controls.Add(this.grbAdditionalOptions);
             this.Controls.Add(this.grbExceptions);
             this.Controls.Add(this.chkCopyMoveKeepStucture);
@@ -489,6 +517,8 @@
         private System.Windows.Forms.CheckBox chkCopyMoveSkipDotItem;
         private System.Windows.Forms.CheckBox chkCopyMoveSkipCirDir;
         private System.Windows.Forms.GroupBox grbAdditionalOptions;
+        private System.Windows.Forms.Button btnLink;
+        private System.Windows.Forms.Button btnUnLink;
     }
 }
 

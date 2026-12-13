@@ -33,6 +33,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
+using System.Windows.Forms.VisualStyles;
 
 namespace OLKI.Programme.all2one.src.Forms
 {
@@ -80,6 +81,9 @@ namespace OLKI.Programme.all2one.src.Forms
             this._bgwWorker.ProgressChanged += new ProgressChangedEventHandler(this.bgwWorker_ProgressChanged);
             this._bgwWorker.RunWorkerCompleted += new RunWorkerCompletedEventHandler(this.bgwWorker_RunWorkerCompleted);
 
+            this.btnLink.Enabled = !Settings.Default.LinkSourceTarget;
+            this.btnUnLink.Enabled = Settings.Default.LinkSourceTarget;
+            this.btnUnLink.Location = this.btnLink.Location;
             this.chkCopyMoveFiles.Checked = Settings.Default.CopyMoveFiles;
             this.chkCopyMoveSkipCirDir.Checked = Settings.Default.CopyMoveSkipCirDirs;
             this.chkCopyMoveSkipDotItem.Checked = Settings.Default.CopyMoveSkipDotItem;
@@ -209,6 +213,33 @@ namespace OLKI.Programme.all2one.src.Forms
             }
         }
 
+        private void btnLink_Click(object sender, EventArgs e)
+        {
+            this.btnLink.Enabled = !this.btnLink.Enabled;
+        }
+
+        private void btnLink_EnabledChanged(object sender, EventArgs e)
+        {
+            Settings.Default.LinkSourceTarget = !this.btnLink.Enabled;
+            Settings.Default.Save();
+
+            this.btnUnLink.Enabled = !this.btnLink.Enabled;
+            this.btnLink.Visible = this.btnLink.Enabled;
+            this.txtDirectoryTarget.Enabled = this.btnLink.Enabled;
+            this.btnDirectoryTarget.Enabled = this.btnLink.Enabled;
+        }
+
+        private void btnUnLink_Click(object sender, EventArgs e)
+        {
+            this.btnUnLink.Enabled = !this.btnUnLink.Enabled;
+        }
+
+        private void btnUnLink_EnabledChanged(object sender, EventArgs e)
+        {
+            this.btnLink.Enabled = !this.btnUnLink.Enabled;
+            this.btnUnLink.Visible = this.btnUnLink.Enabled;
+        }
+
         private void chkCopyMoveFiles_CheckedChanged(object sender, EventArgs e)
         {
             this.chkCopyMoveKeepStucture.Enabled = this.chkCopyMoveFiles.Checked;
@@ -291,6 +322,11 @@ namespace OLKI.Programme.all2one.src.Forms
                 Settings.Default.DirectorySource = Settings.Default.DirectorySource.Substring(0, Settings.Default.DirectorySource.Length - 1);
             }
             Settings.Default.Save();
+
+            if (Settings.Default.LinkSourceTarget)
+            {
+                this.txtDirectoryTarget.Text = this.txtDirectorySource.Text;
+            }
         }
 
         private void txtDirectoryTarget_TextChanged(object sender, EventArgs e)
