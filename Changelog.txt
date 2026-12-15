@@ -1,4 +1,8 @@
 ﻿# all2one - File mover
+## [2.3.11.12] - 2026-12-13
+### Fixed
+- Focus on btnLink/btnUnLink after click
+
 ## [2.3.0.11] - 2026-12-13
 ### Added
 - Option to link source and target directory
