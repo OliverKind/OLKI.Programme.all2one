@@ -1,5 +1,5 @@
 ﻿# all2one - File mover
-## [2.3.11.12] - 2026-12-13
+## [2.3.1.12] - 2026-12-15
 ### Fixed
 - Focus on btnLink/btnUnLink after click
 
