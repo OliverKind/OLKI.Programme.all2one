@@ -216,6 +216,7 @@ namespace OLKI.Programme.all2one.src.Forms
         private void btnLink_Click(object sender, EventArgs e)
         {
             this.btnLink.Enabled = !this.btnLink.Enabled;
+            this.btnUnLink.Focus();
         }
 
         private void btnLink_EnabledChanged(object sender, EventArgs e)
@@ -232,6 +233,7 @@ namespace OLKI.Programme.all2one.src.Forms
         private void btnUnLink_Click(object sender, EventArgs e)
         {
             this.btnUnLink.Enabled = !this.btnUnLink.Enabled;
+            this.btnLink.Focus();
         }
 
         private void btnUnLink_EnabledChanged(object sender, EventArgs e)
